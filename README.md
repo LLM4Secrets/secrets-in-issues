@@ -6,7 +6,7 @@
 
 This repository contains the replication package for our MSR 2026 paper [**"Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation"**](https://doi.org/10.1145/3793302.3793348) ([arXiv:2410.23657](https://arxiv.org/abs/2410.23657)). This work presents a comprehensive study on detecting accidentally exposed secrets (API keys, tokens, credentials) in GitHub issue reports using Large Language Models.
 
-**Related work:** [secrets-in-code](https://github.com/LLM4Secrets/secrets-in-code) applies the same regex + LLM approach to secrets in source code (ESEM 2025).
+**Related work:** [secrets-in-code](https://github.com/LLM4Secrets/secrets-in-code) applies the same regex + LLM approach to secrets in source code (ESEM 2025). [IssueGuard](https://github.com/disa-lab/IssueGuard) builds on this work: a Chrome extension and command-line tool that flag secrets in GitHub issue reports in real time (FSE 2026 tool paper).
 
 ## Abstract
 
