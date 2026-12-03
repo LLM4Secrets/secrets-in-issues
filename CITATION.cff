@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper listed under preferred-citation."
+title: "secrets-in-issues: Replication package for \"Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation\""
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Sadif
+  - family-names: Rahman
+    given-names: Md Nafiu
+  - family-names: Wahab
+    given-names: Zahin
+  - family-names: Uddin
+    given-names: Gias
+  - family-names: Shahriyar
+    given-names: Rifat
+repository-code: "https://github.com/LLM4Secrets/secrets-in-issues"
+license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.17430335
+    description: "Zenodo archive of this replication package, including the dataset (concept DOI, all versions; CC BY 4.0)"
+  - type: url
+    value: "https://arxiv.org/abs/2410.23657"
+    description: "arXiv preprint of the paper"
+keywords:
+  - secret detection
+  - large language models
+  - issue reports
+  - mining software repositories
+  - software security
+preferred-citation:
+  type: conference-paper
+  title: "Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation"
+  authors:
+    - family-names: Ahmed
+      given-names: Sadif
+    - family-names: Rahman
+      given-names: Md Nafiu
+    - family-names: Wahab
+      given-names: Zahin
+    - family-names: Uddin
+      given-names: Gias
+    - family-names: Shahriyar
+      given-names: Rifat
+  collection-title: "Proceedings of the 23rd International Conference on Mining Software Repositories"
+  conference:
+    name: "MSR 2026"
+  publisher:
+    name: ACM
+  year: 2026
+  start: 169
+  end: 180
+  doi: 10.1145/3793302.3793348

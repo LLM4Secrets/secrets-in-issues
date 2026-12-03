@@ -3,3 +3,7 @@ models/
 crawled_issue/
 secret-detection-tool.2024-02-15.private-key.pem
 __pycache__/
+
+# Data and results are distributed on Zenodo and Google Drive, not in this repo
+Data/
+Results/

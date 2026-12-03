@@ -1,8 +1,12 @@
 # Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17430335.svg)](https://doi.org/10.5281/zenodo.17430335)
+
 ## Overview
 
-This repository contains the replication package for our paper **"Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation"**. This work presents a comprehensive study on detecting accidentally exposed secrets (API keys, tokens, credentials) in GitHub issue reports using Large Language Models.
+This repository contains the replication package for our MSR 2026 paper [**"Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation"**](https://doi.org/10.1145/3793302.3793348) ([arXiv:2410.23657](https://arxiv.org/abs/2410.23657)). This work presents a comprehensive study on detecting accidentally exposed secrets (API keys, tokens, credentials) in GitHub issue reports using Large Language Models.
+
+**Related work:** [secrets-in-code](https://github.com/LLM4Secrets/secrets-in-code) applies the same regex + LLM approach to secrets in source code (ESEM 2025).
 
 ## Abstract
 
@@ -20,13 +24,20 @@ Our pipeline combines regular expression–based extraction with large language 
 
 ## Repository Structure
 
+> **The data and results are not stored in this repository.**
+> - `Data/` is in the [Zenodo package](https://doi.org/10.5281/zenodo.17430335). Download it and place `Data/` at the root of this repository.
+> - `Results/` (prediction files for every model) is on [Google Drive](https://drive.google.com/drive/folders/1QQ9XltpERkJre-vYXWhSQUYDPg17cvXB).
+>
+> Both folders appear in the tree below so you can see where they go. They are listed in `.gitignore` so they are not committed by accident.
+
 ```
-├── Data/                          # Dataset files
+├── Data/                          # Not in this repo: download from Zenodo
 │   ├── main_data.csv             # Main dataset with 54,148 instances
 │   ├── train.csv                 # Training split
 │   ├── val.csv                   # Validation split
 │   ├── test.csv                  # Test split
-│   └── test_wild.csv             # In-the-wild test data (178 repos)
+│   ├── test_wild.csv             # In-the-wild test data (178 repos)
+│   └── CODING_GUIDELINES.md
 │
 ├── Data-Handling/                 # Data collection and preprocessing
 │   ├── Dataset_Generation_labelled.ipynb
@@ -61,9 +72,11 @@ Our pipeline combines regular expression–based extraction with large language 
 │   ├── deepseek_training.ipynb   # DeepSeek fine-tuning
 │   ├── deepseek_inference.ipynb
 │   ├── gpt.py                    # GPT-4o evaluation
-│   └── gemini.py                 # Gemini evaluation
+│   ├── gemini.py                 # Gemini evaluation
+│   ├── requirements.txt
+│   └── README.md
 │
-├── Results/                       # Experimental results
+├── Results/                       # Not in this repo: on Google Drive
 │   ├── regex_entropy_predictions.csv
 │   ├── regex_entropy_keyword_heuristic_predictions.csv
 │   ├── decision_tree.csv
@@ -92,9 +105,14 @@ Our pipeline combines regular expression–based extraction with large language 
 │   ├── xlnet-base-casedtest_predictions.csv
 │   └── test_metrics.txt          # Aggregated metrics for all models
 │
-└── Survey/                        # Motivational survey data
-    ├── Motivation Survey.pdf     # Survey questionnaire and responses
-    └── Motivational survey.xlsx  # Survey data in spreadsheet format
+├── Survey/                        # Motivational survey data
+│   ├── Motivation Survey.pdf     # Survey questionnaire and responses
+│   └── Motivational survey.xlsx  # Survey data in spreadsheet format
+│
+├── presentation_slide.pdf         # Presentation slides
+├── requirements.txt               # Pinned Python dependencies
+├── CITATION.cff
+└── LICENSE
 ```
 
 ## Requirements
@@ -111,6 +129,8 @@ pip install matplotlib seaborn
 pip install openai google-generativeai
 ```
 
+Pinned versions are in `requirements.txt` and `Model/requirements.txt` (`pip install -r requirements.txt`).
+
 ## Dataset
 
 Our dataset contains 54,148 instances extracted from public GitHub issues:
@@ -119,13 +139,15 @@ Our dataset contains 54,148 instances extracted from public GitHub issues:
 - Covers multiple secret types: API keys, tokens, passwords, credentials, etc.
 - You can access the full replication package (dataset and source codes) [here](https://doi.org/10.5281/zenodo.17430335). 
 
-The dataset is split into:
+The dataset files are in the `Data/` folder of the [Zenodo package](https://doi.org/10.5281/zenodo.17430335), not in this repository. They are split into:
 - Training set: `Data/train.csv`
 - Validation set: `Data/val.csv`
 - Test set: `Data/test.csv`
 - In-the-wild test set: `Data/test_wild.csv` (178 real repositories)
 
 ## Replication Instructions
+
+The notebooks in `Model/` read `../Data/*.csv`, so they work once `Data/` is at the repository root. The baseline scripts, `Model/gpt.py` and `Model/gemini.py` read `train.csv` / `test.csv` from the working directory, and `Baselines/handcrafted_features_classifier.py` uses a hardcoded absolute path. Point them at `Data/` before running.
 
 ### Baseline Methods
 
@@ -199,7 +221,7 @@ python Model/gemini.py
 | Fine-tuned LLM | LLaMA | 94.49% | - | - |
 | **In-the-Wild** | Best Model | **82.00%** | - | - |
 
-Detailed prediction results for all models are available in the `Results/` directory. Each CSV file contains the model's predictions on the test set with corresponding ground truth labels and confidence scores. - You can access the results [here](https://drive.google.com/drive/u/0/folders/1QQ9XltpERkJre-vYXWhSQUYDPg17cvXB). 
+Detailed prediction results for all models are in the `Results/` folder on [Google Drive](https://drive.google.com/drive/folders/1QQ9XltpERkJre-vYXWhSQUYDPg17cvXB). They are not included in this repository or in the Zenodo package. Each CSV file contains the model's predictions on the test set with corresponding ground truth labels and confidence scores.
 
 ## Data Collection
 
@@ -240,17 +262,26 @@ This two-stage approach significantly reduces false positives while maintaining 
 
 If you use this code or data in your research, please cite our paper:
 
-```
-@misc{wahab2024secretbreachpreventionsoftware,
-      title={Secret Breach Prevention in Software Issue Reports}, 
-      author={Zahin Wahab and Sadif Ahmed and Md Nafiu Rahman and Rifat Shahriyar and Gias Uddin},
-      year={2024},
-      eprint={2410.23657},
-      archivePrefix={arXiv},
-      primaryClass={cs.SE},
-      url={https://arxiv.org/abs/2410.23657}, 
+```bibtex
+@inproceedings{ahmed2026secretleakdetection,
+  author        = {Ahmed, Sadif and Rahman, Md Nafiu and Wahab, Zahin and Uddin, Gias and Shahriyar, Rifat},
+  title         = {Secret Leak Detection in Software Issue Reports using {LLMs}: A Comprehensive Evaluation},
+  booktitle     = {Proceedings of the 23rd International Conference on Mining Software Repositories (MSR '26)},
+  publisher     = {ACM},
+  year          = {2026},
+  pages         = {169--180},
+  doi           = {10.1145/3793302.3793348},
+  eprint        = {2410.23657},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
 }
 ```
+
+Earlier preprint versions of this paper were titled *Secret Breach Prevention in Software Issue Reports*.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The dataset in the [Zenodo package](https://doi.org/10.5281/zenodo.17430335) is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
